@@ -22,7 +22,7 @@ internal static class ActiveEngineThrust
 
             foreach (Rocket rocket in engine.Rockets)
             {
-                var nozzles = parts.RocketNozzles.GetModulesAndStates(rocket.Nozzles.AsSpan()).GetEnumerator();
+                var nozzles = parts.RocketNozzles.GetModulesAndStates(rocket.AllNozzles).GetEnumerator();
                 while (nozzles.MoveNext())
                 {
                     var nozzle = nozzles.Current;

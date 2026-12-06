@@ -1,7 +1,7 @@
 # Kitten-Engineer-Redux
 Source code for the Kitten Engineer Redux mod for Kitten Space Agency
 
-Compatibility target: **KSA 2026.11.10.5801**, **StarMap 0.5.4**, and **.NET 10**.
+Compatibility target: **KSA 2026.11.29.5949**, **StarMap 0.5.4**, and **.NET 10**.
 
 The previous checked-in ZIP contained an older DLL referencing the retired
 `Brutal.Core.Common`, `Brutal.Core.Logging`, and `Brutal.Core.Numerics` assemblies.
