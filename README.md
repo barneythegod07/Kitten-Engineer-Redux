@@ -21,10 +21,12 @@ dotnet build KittenEngineerRedux.slnx -c Release "-p:KsaDirectory=C:\Program Fil
 
 Output is in `bin/Release/net10.0/`. To copy the three required files directly
 to a mod folder, also pass `"-p:ModDeployDir=C:\path\to\mods\KittenEngineerRedux"`.
-Deployment is optional and no longer assumes a particular Windows user account.
+The Release build also creates `dist/KittenEngineerRedux-<version>.zip`, taking
+the version from `BuildMarker.cs`. Deployment is optional and no longer assumes
+a particular Windows user account.
 
 To install, replace the previous `KittenEngineerRedux` mod folder with the
-contents of `dist/KittenEngineerRedux.zip`. The folder must be named
+contents of the versioned ZIP in `dist/`. The folder must be named
 `KittenEngineerRedux` and contain `mod.toml`, `KittenEngineerRedux.dll`, and
 `KittenEngineerRedux.deps.json`. Enable that mod ID in KSA's active manifest and
 restart through StarMap 0.5.4. Avoid installing the same ID in both the game's

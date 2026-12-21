@@ -74,4 +74,8 @@
         <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(ModDeployDir)" />
         <Message Importance="High" Text="Mod successfully deployed to: $(ModDeployDir)" />
     </Target>
+
+    <Target Name="PackageRelease" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(DesignTimeBuild)' != 'true'">
+        <Exec Command="powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\PackageRelease.ps1&quot; -ProjectDirectory &quot;$(MSBuildProjectDirectory)&quot; -BuildOutputDirectory &quot;$(TargetDir).&quot; -AssemblyName &quot;$(AssemblyName)&quot;" />
+    </Target>
 </Project>
