@@ -28,6 +28,8 @@ internal static class FlightHud
         public float MaximumTwr;
         public float Mass;
         public float AccelerationG;
+        public float AtmosphericPressure;
+        public float AirDensity;
         public int ActiveSequence;
     }
 
@@ -128,6 +130,8 @@ internal static class FlightHud
         f.UsedNativeResults = usedNativeResults;
 
         float livePressure = (float)vehicle.PhysicsEnvironment.AtmosphericPressure;
+        f.AtmosphericPressure = livePressure;
+        f.AirDensity = vehicle.PhysicsEnvironment.AtmosphericDensity;
         f.Engine = ActiveEngineThrust.ComputeActual(vehicle.Parts);
         f.MaximumThrust = ActiveEngineThrust.Compute(vehicle.Parts, livePressure).TotalThrust;
         float currentGravity = EnvironmentHelpers.ComputeSurfaceGravity(
@@ -230,6 +234,10 @@ internal static class FlightHud
         y = PanelKit.DrawRow(dl, origin, width, y, "Speed (vert / horiz)",
             $"{f.Orbit.VerticalVelocity:F1} / {f.Orbit.HorizontalVelocity:F1} m/s",
             HudAlerts.IsTriggered(AlertMetric.VerticalSpeed));
+        y = PanelKit.DrawRow(dl, origin, width, y, "Pressure",
+            PanelKit.FormatPressure(f.AtmosphericPressure));
+        y = PanelKit.DrawRow(dl, origin, width, y, "Air density",
+            PanelKit.FormatDensity(f.AirDensity));
         y = PanelKit.DrawRow(dl, origin, width, y, "Mass flow",
             $"{f.Engine.TotalMassFlowRate:F2} kg/s");
 

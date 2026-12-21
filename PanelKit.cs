@@ -387,6 +387,19 @@ internal static class PanelKit
         return pascals >= 1000f ? $"{pascals / 1000f:F1} kPa" : $"{pascals:F0} Pa";
     }
 
+    public static string FormatDensity(float kilogramsPerCubicMeter)
+    {
+        if (kilogramsPerCubicMeter >= 1f)
+            return $"{kilogramsPerCubicMeter:F3} kg/m^3";
+        if (kilogramsPerCubicMeter >= 0.001f)
+            return $"{kilogramsPerCubicMeter * 1000f:F1} g/m^3";
+        if (kilogramsPerCubicMeter >= 0.000001f)
+            return $"{kilogramsPerCubicMeter * 1_000_000f:F1} mg/m^3";
+        return kilogramsPerCubicMeter == 0f
+            ? "0 kg/m^3"
+            : $"{kilogramsPerCubicMeter:E2} kg/m^3";
+    }
+
     public static string FormatThrust(float newtons)
     {
         if (newtons >= 1_000_000f)

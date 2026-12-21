@@ -2,5 +2,5 @@
 
 internal static class BuildMarker
 {
-    public const string Stamp = "v0.6.1";
+    public const string Stamp = "v0.6.2";
 }
