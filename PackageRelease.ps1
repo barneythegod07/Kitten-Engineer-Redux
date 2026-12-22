@@ -41,8 +41,12 @@ $archive = [System.IO.Compression.ZipFile]::Open(
     [System.IO.Compression.ZipArchiveMode]::Create
 )
 try {
+    $null = $archive.CreateEntry("$AssemblyName/")
     foreach ($file in $files) {
-        $entry = $archive.CreateEntry($file.Name, [System.IO.Compression.CompressionLevel]::Optimal)
+        $entry = $archive.CreateEntry(
+            "$AssemblyName/$($file.Name)",
+            [System.IO.Compression.CompressionLevel]::Optimal
+        )
         $inputStream = [System.IO.File]::OpenRead($file.Path)
         $output = $entry.Open()
         try {

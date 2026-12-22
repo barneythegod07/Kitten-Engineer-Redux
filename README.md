@@ -25,9 +25,9 @@ The Release build also creates `dist/KittenEngineerRedux-<version>.zip`, taking
 the version from `BuildMarker.cs`. Deployment is optional and no longer assumes
 a particular Windows user account.
 
-To install, replace the previous `KittenEngineerRedux` mod folder with the
-contents of the versioned ZIP in `dist/`. The folder must be named
-`KittenEngineerRedux` and contain `mod.toml`, `KittenEngineerRedux.dll`, and
+To install, extract the versioned ZIP in `dist/` and replace the previous mod
+folder with its `KittenEngineerRedux` folder. It contains `mod.toml`,
+`KittenEngineerRedux.dll`, and
 `KittenEngineerRedux.deps.json`. Enable that mod ID in KSA's active manifest and
 restart through StarMap 0.5.4. Avoid installing the same ID in both the game's
 `Content` directory and the user `mods` directory.
